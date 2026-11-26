@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Only this site's own scripts may run here (no scripts put in by extensions or userscripts); see guard.js. -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' blob: 'unsafe-eval'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <script src="guard.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>IsIT: play in your browser</title>
+  <style>
+    @font-face { font-family: "IsITInk"; src: url("IsITInk-Bold.ttf") format("truetype"); font-display: swap; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #141212; }
+    body { font-family: "IsITInk", system-ui, sans-serif; color: #f1ede3; user-select: none; -webkit-user-select: none; }
+    #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #141212; outline: none; }
+    #loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+      background: #141212 url("paper.png") repeat; background-blend-mode: multiply; background-size: 512px; transition: opacity .4s;
+    }
+    #loader img { width: min(380px, 70vw); filter: drop-shadow(6px 6px 0 #000); }
+    .bar { width: min(520px, 80vw); height: 34px; border: 4px solid #141212; background: #f1ede3; box-shadow: 6px 6px 0 #000; transform: rotate(-.8deg); }
+    .fill { height: 100%; width: 0%; background: #f5c43c; transition: width .2s; }
+    #status { font-size: 22px; letter-spacing: 1px; text-shadow: 2px 2px 0 #000; text-align: center; max-width: 86vw; }
+    #note { font-size: 15px; opacity: .75; text-align: center; max-width: 520px; padding: 0 20px; font-family: system-ui, sans-serif; }
+    a { color: #f5c43c; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loader">
+    <img src="logo.png" alt="IsIT">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="status">LOADING…</div>
+    <div id="note">The web version has no voice chat and no mods. For those, get the PC game or the Android app on the <a href="../">IsIT website</a>.</div>
+  </div>
+  <!-- The build's files: data for isit.js, not code (only the game's own script files may run on this page). -->
+  <script type="application/json" id="isit-config">{
+    "loaderUrl": "Build/250a0f4639a9d48052b05b2644672fb5.loader.js",
+    "dataUrl": "Build/ec63c47ca4062e62268b41caa53ac824.data.unityweb",
+    "frameworkUrl": "Build/527e7d8c84d15ce3b6866031262ca653.framework.js.unityweb",
+    "codeUrl": "Build/a4609b010ea5ff0f0d26296d9abff50c.wasm.unityweb",
+    "streamingAssetsUrl": "StreamingAssets",
+    "companyName": "DefaultCompany",
+    "productName": "IsIT",
+    "productVersion": "2026.11.26"
+  }</script>
+  <script src="isit.js"></script>
+</body>
+</html>

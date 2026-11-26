@@ -291,7 +291,8 @@ button { font: inherit; color: inherit; }
 .lightbox-close { position: absolute; top: -22px; right: -22px; width: 52px; height: 52px; border: 4px solid var(--ink); background: var(--red); color: var(--paper); font-size: 24px; cursor: pointer; }
 
 /* ============ Downloads ============ */
-.downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1100px; margin: 0 auto; }
+.downloads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1280px; margin: 0 auto; }
+@media (max-width: 1100px) { .downloads { grid-template-columns: repeat(2, 1fr); } }
 .dl { --fill: #fffaf0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px 32px; text-align: center; transition: transform .15s; }
 .dl:hover { transform: translateY(-6px) rotate(-1deg); }
 .dl .os { width: 96px; height: 96px; fill: var(--ink); filter: url(#boil); }

@@ -78,7 +78,7 @@ else {
 }
 
 // ============ Downloads: real link or "Coming soon", and the visitor's own system ============
-const osNames = { windows: "WINDOWS", linux: "LINUX", android: "ANDROID" };
+const osNames = { windows: "WINDOWS", linux: "LINUX", android: "ANDROID", web: "YOUR BROWSER" };
 function detectOS() {
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes("android")) return "android";
@@ -104,6 +104,19 @@ function cardSoon(card, os) {
 }
 document.querySelectorAll(".dl").forEach(card => {
   const os = card.dataset.os;
+  if (os === "web") {
+    // The web version: only once it's really on the site (else "Coming soon"). It opens in this tab.
+    cardSoon(card, os);
+    fetch("play/version.txt", { cache: "no-store" })
+      .then(r => {
+        if (!r.ok) return;
+        card.classList.remove("soon");
+        card.href = "play/";
+        card.querySelector(".dl-label").textContent = "PLAY";
+      })
+      .catch(() => {});
+    return;
+  }
   const url = DOWNLOADS[os];
   if (os === myOS) card.classList.add("mine");
   if (!url) { cardSoon(card, os); return; }
