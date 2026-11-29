@@ -1,2 +1,2 @@
-2026.11.28
-web-798ade3cf4ef424fbd6eaf6cde9d2d55
+2026.11.29
+web-1ebbf56bc6cf4e88baee54044b5d018e
