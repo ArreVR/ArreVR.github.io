@@ -234,3 +234,25 @@ function toast(text) {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ============ The newest update, from the game server ============
+(function () {
+  const box = document.getElementById("news");
+  if (!box) return;
+  fetch("https://lvmjmsfhitujapzymszi.supabase.co/functions/v1/isit?action=news", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+    .then((r) => r.json())
+    .then((news) => {
+      const entry = (news.log || []).find((e) => e.version && !String(e.version).endsWith("-beta"));
+      if (!entry) return;
+      const notes = (Array.isArray(entry.notes) ? entry.notes : String(entry.notes || "").split(/\r?\n/))
+        .map((n) => String(n).trim().replace(/^[-*•+]\s*/, "")).filter(Boolean).slice(0, 7);
+      if (!notes.length) return;
+      document.getElementById("newsTitle").textContent = "IsIT " + entry.version;
+      document.getElementById("newsDate").textContent = entry.date ? new Date(entry.date).toLocaleDateString() : "";
+      const list = document.getElementById("newsList");
+      notes.forEach((n) => { const li = document.createElement("li"); li.textContent = n; list.appendChild(li); });
+      box.hidden = false;
+      box.classList.add("in", "visible", "shown");
+    })
+    .catch(() => { /* the server is busy: the box stays hidden */ });
+})();

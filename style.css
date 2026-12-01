@@ -389,3 +389,16 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Latest update (from the game server) ===== */
+.news { max-width: 860px; margin: 52px auto 0; padding: 26px 32px 30px; background: var(--paper, #f1ede3); position: relative; }
+.news-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.news-head h3 { margin: 0; font-size: 26px; }
+.news-tag { background: #f5c43c; border: 3px solid #141212; padding: 2px 10px 4px; font-weight: 800; transform: rotate(-4deg); display: inline-block; }
+.news-date { margin-left: auto; opacity: .65; font-size: 15px; }
+.news ul { margin: 6px 0 20px; padding-left: 22px; line-height: 1.55; font-size: 17px; }
+.news ul li::marker { color: #e0533a; }
+.footer-tag { margin: 6px 0 14px; opacity: .8; font-size: 16px; }
+.footer-links { flex-wrap: wrap; }
+.downloads { justify-content: center; }
+@media (max-width: 640px) { .news { padding: 20px 18px 24px; margin-top: 36px; } .news-head h3 { font-size: 21px; } .news-date { margin-left: 0; width: 100%; } }

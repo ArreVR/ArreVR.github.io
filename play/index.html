@@ -6,6 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' blob: 'unsafe-eval'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <script src="guard.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <!-- Start talking to the game server and Photon while the game downloads (a faster start). -->
+  <link rel="preconnect" href="https://lvmjmsfhitujapzymszi.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://ns.photonengine.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>IsIT: play in your browser</title>
   <style>
     @font-face { font-family: "IsITInk"; src: url("IsITInk-Bold.ttf") format("truetype"); font-display: swap; }
@@ -34,14 +38,14 @@
   </div>
   <!-- The build's files: data for isit.js, not code (only the game's own script files may run on this page). -->
   <script type="application/json" id="isit-config">{
-    "loaderUrl": "Build/42f7a88682dda88857fa290370e79acf.loader.js",
-    "dataUrl": "Build/ff2558dc634ba94c6b765d50e73b2bdf.data.unityweb",
-    "frameworkUrl": "Build/c62d703dd750981a11c7e73b84d225ab.framework.js.unityweb",
-    "codeUrl": "Build/95ef5e5b1ca6f1bf1f7e791d27c68dbc.wasm.unityweb",
+    "loaderUrl": "Build/ac329eb62efaa42e91cf771d48a06ba0.loader.js",
+    "dataUrl": "Build/44346fa854ee903fa1d537d3ebea7159.data.unityweb",
+    "frameworkUrl": "Build/5057fdf8dbbee17d6f606a6f30545a1b.framework.js.unityweb",
+    "codeUrl": "Build/cca19f7582571922e6853b8976db686b.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "DefaultCompany",
     "productName": "IsIT",
-    "productVersion": "2026.11.29"
+    "productVersion": "2026.12.01"
   }</script>
   <script src="isit.js"></script>
 </body>

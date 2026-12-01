@@ -42,6 +42,7 @@
       <a href="#tracks">Tracks</a>
       <a href="#shots">Screenshots</a>
       <a href="#faq">FAQ</a>
+      <a href="play/" class="ink-btn small teal"><span>Play now</span></a>
       <a href="#download" class="ink-btn small gold"><span>Download</span></a>
     </nav>
     <button class="burger ink" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -72,7 +73,7 @@
           <a href="#download" class="menu-btn gold big"><img src="assets/icons/ui_play.png" alt=""><span id="heroDownloadText">PLAY FREE</span></a>
           <a href="#inside" class="menu-btn rose"><img src="assets/icons/ui_build.png" alt=""><span>WHAT'S INSIDE</span></a>
           <a href="#tracks" class="menu-btn teal"><img src="assets/icons/drive.png" alt=""><span>RACE TRACKS</span></a>
-          <a href="#shots" class="menu-btn yellow"><img src="assets/icons/ui_photo.png" alt=""><span>SCREENSHOTS</span></a>
+          <a href="play/" class="menu-btn yellow"><img src="assets/icons/ui_photo.png" alt=""><span>PLAY IN BROWSER</span></a>
         </div>
       </div>
     </div>
@@ -121,7 +122,12 @@
         <a href="#download" class="ink-btn gold"><span>GET IsIT</span></a>
       </div>
     </div>
-    <p class="soon-note reveal">More games from Cloudy Studios are on the way…</p>
+    <!-- The newest update, straight from the game server (hidden if it can't be reached). -->
+    <div class="news ink reveal" id="news" hidden>
+      <div class="news-head"><span class="news-tag">NEW</span><h3 id="newsTitle">Latest update</h3><span class="news-date" id="newsDate"></span></div>
+      <ul id="newsList"></ul>
+      <a href="play/" class="ink-btn gold small"><span>TRY IT IN YOUR BROWSER</span></a>
+    </div>
   </section>
 
   <!-- ===== What's inside: looks like the game's sandbox menu ===== -->
@@ -248,13 +254,6 @@
         <p>The IsIT Launcher keeps the game up to date.</p>
         <span class="ink-btn gold"><span class="dl-label">DOWNLOAD</span></span>
       </a>
-      <a class="dl ink reveal" data-os="linux" href="#">
-        <span class="for-you">FOR YOU!</span>
-        <svg class="os" viewBox="0 0 64 64"><path d="M32 6c-6 0-9 5-9 12 0 4 1 7-2 11-4 5-8 11-7 17 1 4 3 5 5 7 2 3 4 7 9 7 3 0 4-2 5-2s2 2 5 2c5 0 7-4 9-7 2-2 4-3 5-7 1-6-3-12-7-17-3-4-2-7-2-11 0-7-3-12-9-12z"/><circle cx="27" cy="19" r="3" class="hole"/><circle cx="37" cy="19" r="3" class="hole"/><path d="M27 26q5 4 10 0" class="hole-line"/></svg>
-        <h3>LINUX</h3>
-        <p>For Ubuntu, Mint, Arch and more.</p>
-        <span class="ink-btn teal"><span class="dl-label">DOWNLOAD</span></span>
-      </a>
       <a class="dl ink reveal" data-os="android" href="#">
         <span class="for-you">FOR YOU!</span>
         <svg class="os" viewBox="0 0 64 64"><path d="M16 26h32v20a4 4 0 0 1-4 4h-3v7a3 3 0 0 1-6 0v-7h-6v7a3 3 0 0 1-6 0v-7h-3a4 4 0 0 1-4-4zM9 26a3 3 0 0 1 3 3v12a3 3 0 0 1-6 0V29a3 3 0 0 1 3-3zm46 0a3 3 0 0 1 3 3v12a3 3 0 0 1-6 0V29a3 3 0 0 1 3-3zM16 23c0-6 4-10 9-12l-3-5 2-1 3 5c2-1 3-1 5-1s3 0 5 1l3-5 2 1-3 5c5 2 9 6 9 12z"/><circle cx="25" cy="17" r="2" class="hole"/><circle cx="39" cy="17" r="2" class="hole"/></svg>
@@ -262,6 +261,18 @@
         <p>Phones, tablets and handhelds.</p>
         <span class="ink-btn rose"><span class="dl-label">DOWNLOAD</span></span>
       </a>
+    </div>
+
+    <div class="specs ink reveal">
+      <h3>WHAT YOU NEED (BROWSER)</h3>
+      <div class="spec-grid">
+        <div><b>BROWSER</b><span>Chrome, Edge or Firefox (new)</span></div>
+        <div><b>MEMORY</b><span>4 GB RAM</span></div>
+        <div><b>COMPUTER</b><span>Most laptops &amp; school PCs</span></div>
+        <div><b>DOWNLOAD</b><span>About 30 MB, once</span></div>
+        <div><b>INTERNET</b><span>Works on school networks</span></div>
+        <div><b>CONTROLS</b><span>Keyboard &amp; mouse</span></div>
+      </div>
     </div>
 
     <div class="specs ink reveal">
@@ -305,6 +316,8 @@
         <div class="q-body"><p>Yes. On your PC open the IsIT Launcher → Settings → Link this account, then on your phone press LINK MY PC ACCOUNT on IsIT's start screen and type the code. Phone and PC players play together on the same servers.</p></div></div>
       <div class="q ink reveal"><button class="q-head">How do I move my account to another computer?<i class="plus">+</i></button>
         <div class="q-body"><p>Open the IsIT Launcher → Settings → Link this account, and paste the code on the new computer.</p></div></div>
+      <div class="q ink reveal"><button class="q-head">Can I play at school?<i class="plus">+</i></button>
+        <div class="q-body"><p>Yes: <a href="play/">play in the browser</a>, nothing to install. It connects through the normal web port, so it works on most school networks, and it turns the graphics down by itself on slower computers. Your account is kept in your browser, so log in on the same browser to keep your stuff.</p></div></div>
       <div class="q ink reveal"><button class="q-head">Is it safe for kids?<i class="plus">+</i></button>
         <div class="q-body"><p>The chat has a swear filter and voice chat has automatic moderation. Players can mute and report others.</p></div></div>
     </div>
@@ -314,7 +327,8 @@
   <footer class="footer doodles">
     <img src="assets/CloudyLogo.png" alt="Cloudy" class="footer-logo boil-img">
     <div class="footer-by">BY ARRE</div>
-    <div class="footer-links"><a href="#game">The game</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
+    <p class="footer-tag">A hand-drawn multiplayer sandbox. Build it, break it, race it.</p>
+    <div class="footer-links"><a href="play/">Play in browser</a><a href="#game">The game</a><a href="#inside">What's inside</a><a href="#tracks">Tracks</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
     <p class="copy">© <span id="year"></span> Cloudy Studios</p>
   </footer>
 
